@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="course"></p>
+    <script>
+        let course = document.getElementById("course")
+        async function loadData() {
+            let response = await fetch("/course/");
+            let data = await response.json();
+            course.innerHTML= data.message
+        }
+        loadData()
+    </script>
+</body>
+
+</html>
